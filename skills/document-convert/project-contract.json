@@ -1,0 +1,12 @@
+{
+  "references": [
+    "SKILL.md",
+    "reference.md",
+    "examples/capabilities.json"
+  ],
+  "project_adapter_contract": {
+    "path": "reference.md",
+    "bundled": false,
+    "required_for": "Missing applicable required qualified provider, supported authentication, data scope, limits or recovery evidence blocks conversion use."
+  }
+}
