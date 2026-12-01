@@ -11,6 +11,8 @@ metadata:
 Use for an explicitly requested conversion/ingest task, not ongoing service
 monitoring or arbitrary uploads. This skill provides no backend, engine or
 credentials. Read the [backend contract](reference.md) before selecting a route.
+The [project contract](project-contract.json) records required provider evidence
+and bundled references separately from marketplace dependency declarations.
 
 ## Select the approved route
 

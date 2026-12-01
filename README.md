@@ -15,6 +15,13 @@ source/artifact identities, licences and qualification before use.
 Reading guidance requires no network or credentials. Python3.11+ standard library
 runs offline packaging/contract tests:
 `python3 -I -m unittest discover -s tests -v`.
+CI also checks manifests with the real marketplace validator from
+`agent-skills-exchange/briar-harness` commit
+`39565f41e7743f64b3216106eabf9f7894aaf215` (GPL-3.0-or-later).
+With that repository checked out separately, run
+`python3 -I scripts/validate-marketplace.py ../marketplace-validation`.
+The adapter verifies the exact imported code/schema hashes before use; upstream
+implementation and skill bodies are not copied into this collection.
 Tests do not deploy a service, convert real content, qualify a backend, prove
 privacy/retention guarantees or establish headless runtime support.
 

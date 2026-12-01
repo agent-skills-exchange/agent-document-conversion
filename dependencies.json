@@ -8,7 +8,13 @@
   },
   "development": {
     "python": ">=3.11",
-    "dependencies": "standard-library-only"
+    "dependencies": "standard-library-only; separate pinned briar-harness checkout for marketplace validation",
+    "marketplace_validation": {
+      "repository": "agent-skills-exchange/briar-harness",
+      "revision": "39565f41e7743f64b3216106eabf9f7894aaf215",
+      "license": "GPL-3.0-or-later",
+      "scope": "offline manifest validation only; not a runtime dependency"
+    }
   },
   "license": "GPL-3.0-only",
   "runtime_claim": "Procedural API/MCP contract only, not a conversion backend, client, sandbox or deployment."

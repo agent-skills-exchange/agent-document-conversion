@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -73,10 +75,12 @@ def validate(root):
     for key in ("hosts", "software", "skills", "network", "credentials", "lockfiles"):
         if manifest[key]:
             raise ValueError("undeclared execution dependency")
-    for relative in manifest["references"]:
-        local(root, manifest_path, relative)
-    contract = manifest["project_adapter_contract"]
-    local(root, manifest_path, contract["path"])
+    contract_path = entry.parent / "project-contract.json"
+    project = load(contract_path)
+    for relative in project["references"]:
+        local(root, contract_path, relative)
+    contract = project["project_adapter_contract"]
+    local(root, contract_path, contract["path"])
     if contract["bundled"] is not False or "blocks" not in contract["required_for"]:
         raise ValueError("false bundling or missing stop condition")
     example = load(entry.parent / "examples/capabilities.json")
@@ -115,6 +119,32 @@ class PackageTests(unittest.TestCase):
         (self.root / "skills/document-convert/examples/capabilities.json").unlink()
         self.fails()
 
+    def test_missing_project_contract(self):
+        (self.root / "skills/document-convert/project-contract.json").unlink()
+        with self.assertRaises((ValueError, OSError)):
+            validate(self.root)
+
+    def test_validator_requires_checkout(self):
+        result = subprocess.run(
+            [sys.executable, "-I", str(self.root / "scripts/validate-marketplace.py")],
+            capture_output=True, text=True, timeout=10,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("supply the separate pinned marketplace checkout", result.stderr)
+
+    def test_validator_rejects_modified_upstream(self):
+        upstream = Path(self.tmp.name) / "upstream"
+        package = upstream / "src/agent_skills_exchange"
+        package.mkdir(parents=True)
+        (package / "__init__.py").write_text("raise RuntimeError('must not execute')")
+        result = subprocess.run(
+            [sys.executable, "-I", str(self.root / "scripts/validate-marketplace.py"), str(upstream)],
+            capture_output=True, text=True, timeout=10,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("marketplace source identity mismatch", result.stderr)
+        self.assertNotIn("must not execute", result.stderr)
+
     def test_path_escape(self):
         self.change("skills/document-convert/SKILL.md", "(reference.md)", "(../../../../outside.md)")
         self.fails()
@@ -150,7 +180,7 @@ class PackageTests(unittest.TestCase):
         self.fails()
 
     def test_no_false_backend_bundling(self):
-        self.change("skills/document-convert/dependencies.json", '"bundled": false', '"bundled": true')
+        self.change("skills/document-convert/project-contract.json", '"bundled": false', '"bundled": true')
         self.fails()
 
     def test_example_not_qualified(self):
