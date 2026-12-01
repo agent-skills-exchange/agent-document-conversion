@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic-capability-example",
+  "qualified": false,
+  "network_endpoint": null,
+  "formats": [
+    {
+      "input": "txt",
+      "output": "md",
+      "engine": "synthetic-example-not-a-provider"
+    }
+  ],
+  "limits": {
+    "request_bytes": null,
+    "response_bytes": null,
+    "execution_ms": null
+  },
+  "note": "Illustration only: unknown limits and an unqualified example do not permit operational use."
+}

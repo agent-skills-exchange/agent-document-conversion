@@ -1,0 +1,15 @@
+{
+  "format": "agent-skill-collection-v1",
+  "status": "source-index",
+  "skills": {
+    "document-convert": {
+      "manifest": "skills/document-convert/dependencies.json"
+    }
+  },
+  "development": {
+    "python": ">=3.11",
+    "dependencies": "standard-library-only"
+  },
+  "license": "GPL-3.0-only",
+  "runtime_claim": "Procedural API/MCP contract only, not a conversion backend, client, sandbox or deployment."
+}
